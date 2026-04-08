@@ -1,0 +1,84 @@
+{
+  "jobRoles": {
+    "Frontend Developer": {
+      "skills": ["html", "css", "javascript", "react", "vue", "angular", "typescript", "webpack", "sass"],
+      "companies": [
+        { "name": "Google", "vacancies": 15 },
+        { "name": "Microsoft", "vacancies": 12 },
+        { "name": "Amazon", "vacancies": 20 },
+        { "name": "Infosys", "vacancies": 50 },
+        { "name": "TCS", "vacancies": 45 }
+      ]
+    },
+    "Backend Developer": {
+      "skills": ["node", "express", "python", "java", "spring", "django", "mongodb", "sql", "postgresql", "rest api"],
+      "companies": [
+        { "name": "Amazon", "vacancies": 25 },
+        { "name": "Flipkart", "vacancies": 18 },
+        { "name": "TCS", "vacancies": 40 },
+        { "name": "Wipro", "vacancies": 35 },
+        { "name": "Oracle", "vacancies": 22 }
+      ]
+    },
+    "Full Stack Developer": {
+      "skills": ["javascript", "react", "node", "express", "mongodb", "sql", "html", "css", "rest api"],
+      "companies": [
+        { "name": "Accenture", "vacancies": 30 },
+        { "name": "Cognizant", "vacancies": 28 },
+        { "name": "HCL", "vacancies": 22 },
+        { "name": "Tech Mahindra", "vacancies": 20 },
+        { "name": "Capgemini", "vacancies": 25 }
+      ]
+    },
+    "Data Scientist": {
+      "skills": ["python", "machine learning", "tensorflow", "pandas", "numpy", "statistics", "deep learning", "data analysis"],
+      "companies": [
+        { "name": "Google", "vacancies": 10 },
+        { "name": "IBM", "vacancies": 15 },
+        { "name": "Deloitte", "vacancies": 12 },
+        { "name": "Capgemini", "vacancies": 18 },
+        { "name": "Amazon", "vacancies": 14 }
+      ]
+    },
+    "DevOps Engineer": {
+      "skills": ["docker", "kubernetes", "jenkins", "aws", "azure", "linux", "ci/cd", "terraform", "ansible"],
+      "companies": [
+        { "name": "Amazon", "vacancies": 14 },
+        { "name": "Microsoft", "vacancies": 16 },
+        { "name": "Oracle", "vacancies": 10 },
+        { "name": "Infosys", "vacancies": 25 },
+        { "name": "IBM", "vacancies": 12 }
+      ]
+    },
+    "Mobile App Developer": {
+      "skills": ["react native", "flutter", "android", "ios", "swift", "kotlin", "mobile development"],
+      "companies": [
+        { "name": "Flipkart", "vacancies": 12 },
+        { "name": "Paytm", "vacancies": 15 },
+        { "name": "Swiggy", "vacancies": 10 },
+        { "name": "Zomato", "vacancies": 8 },
+        { "name": "PhonePe", "vacancies": 14 }
+      ]
+    },
+    "QA Engineer": {
+      "skills": ["testing", "selenium", "automation", "manual testing", "jira", "test cases", "quality assurance"],
+      "companies": [
+        { "name": "TCS", "vacancies": 35 },
+        { "name": "Wipro", "vacancies": 30 },
+        { "name": "Infosys", "vacancies": 40 },
+        { "name": "Cognizant", "vacancies": 28 },
+        { "name": "HCL", "vacancies": 25 }
+      ]
+    },
+    "UI/UX Designer": {
+      "skills": ["figma", "adobe xd", "sketch", "ui design", "ux design", "prototyping", "wireframing", "user research"],
+      "companies": [
+        { "name": "Google", "vacancies": 8 },
+        { "name": "Microsoft", "vacancies": 10 },
+        { "name": "Adobe", "vacancies": 12 },
+        { "name": "Flipkart", "vacancies": 6 },
+        { "name": "Swiggy", "vacancies": 5 }
+      ]
+    }
+  }
+}

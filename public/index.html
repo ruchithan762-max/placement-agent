@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Placement Preparation Agent</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <script>
+        // Redirect to login if not logged in
+        if (!localStorage.getItem('userName')) {
+            window.location.href = 'login.html';
+        }
+    </script>
+
+    <div class="container">
+        <header>
+            <h1>🎯 Smart Placement Prep Agent</h1>
+            <p class="tagline">AI-Powered Interview Preparation Platform</p>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab active" data-tab="dashboard">Dashboard</button>
+            <button class="tab" data-tab="practice">Practice</button>
+            <button class="tab" data-tab="mock">Mock Interview</button>
+            <button class="tab" data-tab="analytics">Analytics</button>
+            <a href="admin.html" style="margin-left: auto; padding: 10px 20px; background: #FF5722; color: white; text-decoration: none; border-radius: 5px; font-weight: bold;">👥 Admin Panel</a>
+        </nav>
+
+        <!-- Dashboard Tab -->
+        <div id="dashboard" class="tab-content active">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Total Questions</h3>
+                    <p class="stat-number" id="totalQuestions">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Attempted</h3>
+                    <p class="stat-number" id="attempted">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Accuracy</h3>
+                    <p class="stat-number" id="accuracy">0%</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Correct</h3>
+                    <p class="stat-number" id="correct">0</p>
+                </div>
+            </div>
+
+            <!-- RESUME UPLOAD BUTTON -->
+            <div style="text-align: center; margin: 30px 0;">
+                <a href="resume.html" style="text-decoration: none;">
+                    <button style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 20px 40px; border: none; border-radius: 30px; cursor: pointer; font-size: 18px; font-weight: bold; box-shadow: 0 5px 15px rgba(0,0,0,0.2); transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+                        📄 Upload Resume & Get Job Suggestions
+                    </button>
+                </a>
+            </div>
+
+            <div class="areas-section">
+                <div class="area-box">
+                    <h3>💪 Strong Areas</h3>
+                    <ul id="strongAreas"></ul>
+                </div>
+                <div class="area-box weak">
+                    <h3>📚 Areas to Improve</h3>
+                    <ul id="weakAreas"></ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Practice Tab -->
+        <div id="practice" class="tab-content">
+            <div class="category-selector">
+                <h2>Select Category</h2>
+                <div id="categories" class="category-grid"></div>
+            </div>
+
+            <div id="questionSection" class="question-section" style="display: none;">
+                <div class="question-card">
+                    <h3 id="questionText"></h3>
+                    <div id="options" class="options"></div>
+                    <button id="submitAnswer" class="btn-primary">Submit Answer</button>
+                    <div id="feedback" class="feedback"></div>
+                    <button id="nextQuestion" class="btn-secondary" style="display: none;">Next Question</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mock Interview Tab -->
+        <div id="mock" class="tab-content">
+            <div class="mock-interview">
+                <h2>🎤 Mock Interview Simulator</h2>
+                <p>Simulate real interview conditions with timed questions</p>
+                <div class="mock-options">
+                    <button class="btn-primary" onclick="startMockInterview('technical')">Technical Round</button>
+                    <button class="btn-primary" onclick="startMockInterview('hr')">HR Round</button>
+                    <button class="btn-primary" onclick="startMockInterview('aptitude')">Aptitude Test</button>
+                </div>
+                <div id="mockTimer" class="timer"></div>
+            </div>
+        </div>
+
+        <!-- Analytics Tab -->
+        <div id="analytics" class="tab-content">
+            <div class="analytics-section">
+                <h2>📊 Performance Analytics</h2>
+                
+                <div class="simple-stats">
+                    <div class="stat-box">
+                        <div class="stat-icon">🎯</div>
+                        <h3>84%</h3>
+                        <p>Accuracy</p>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-icon">⚡</div>
+                        <h3>7 Days</h3>
+                        <p>Streak</p>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-icon">🏆</div>
+                        <h3>#42</h3>
+                        <p>Your Rank</p>
+                    </div>
+                </div>
+
+                <div class="chart-placeholder">
+                    <p style="font-size: 1.2em; margin-bottom: 30px;">Your progress over time</p>
+                    <div class="progress-bars">
+                        <div class="progress-item">
+                            <span>💻 DSA</span>
+                            <div class="progress-bar"><div class="progress-fill" style="width: 75%"></div></div>
+                            <span>75%</span>
+                        </div>
+                        <div class="progress-item">
+                            <span>🏗️ System Design</span>
+                            <div class="progress-bar"><div class="progress-fill" style="width: 45%"></div></div>
+                            <span>45%</span>
+                        </div>
+                        <div class="progress-item">
+                            <span>🧮 Aptitude</span>
+                            <div class="progress-bar"><div class="progress-fill" style="width: 88%"></div></div>
+                            <span>88%</span>
+                        </div>
+                        <div class="progress-item">
+                            <span>👔 HR Questions</span>
+                            <div class="progress-bar"><div class="progress-fill" style="width: 92%"></div></div>
+                            <span>92%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 40px;">
+                    <h3 style="margin-bottom: 20px;">🏅 Achievements</h3>
+                    <div class="badges">
+                        <div class="badge">🔥 7 Day Streak</div>
+                        <div class="badge">⭐ 50 Questions</div>
+                        <div class="badge">🎯 High Accuracy</div>
+                        <div class="badge locked">👑 100 Questions</div>
+                        <div class="badge locked">💎 30 Day Streak</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
